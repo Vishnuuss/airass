@@ -1,0 +1,4279 @@
+{
+  "updatedAt": "2026-04-26T09:42:49.202Z",
+  "createdAt": "2026-04-22T18:46:54.778Z",
+  "id": "39E4M20Tk0cZwghA",
+  "name": "Smart Legal Intake & Case Onboarding Syste",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=AIzaSyBzEDcdm8iednKoFEPRrVqEFRotiQWcWFc",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "{\n  \"Content-Type\": \"application/json\"\n}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"You are a professional legal document analyzer. Analyze the content below and determine the legal case category and confidence level.\\n\\nIMPORTANT: Return ONLY a raw JSON object. No markdown. No explanation. No ```json tags.\\n\\nRequired format:\\n{\\\"name\\\": \\\"<client full name or Unknown>\\\", \\\"case_type\\\": \\\"<one of: Divorce, Property, Contract, Other>\\\", \\\"confidence\\\": <number 0.0 to 1.0>}\\n\\nContent:\\n{{ $('Standardize Input Data').item.json.description || $json.text || 'No content provided' }}\\n\\nCase Type from form: {{ $('Standardize Input Data').item.json.case_type || 'Unknown' }}\"\n        }\n      ]\n    }\n  ]\n}",
+        "options": {}
+      },
+      "id": "classify-doc",
+      "name": "Classify Document (Gemini)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        -160,
+        -1760
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "19mDLzy0Xyx47CEABOO4Gi6WRkl-aqxOni2Iz8jrex8g",
+          "mode": "list",
+          "cachedResultName": "Log to Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19mDLzy0Xyx47CEABOO4Gi6WRkl-aqxOni2Iz8jrex8g/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19mDLzy0Xyx47CEABOO4Gi6WRkl-aqxOni2Iz8jrex8g/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Client_Name": "={{ $('Standardize Input Data').item.json.name || $('Standardize Input Data').item.json.email || 'Unknown' }}",
+            "Email": "={{ $('Standardize Input Data').item.json.email || 'N/A' }}",
+            "Phone": "={{ $('Standardize Input Data').item.json.phone || 'N/A' }}",
+            "Case_Type": "={{ $('Standardize Input Data').item.json.case_type || 'Other' }}",
+            "Opposing_Party": "={{ $('Standardize Input Data').item.json.opposing_party || 'N/A' }}",
+            "Description": "={{ $('Standardize Input Data').item.json.description || 'N/A' }}",
+            "Drive_Folder_ID": "={{ $json.id || 'No Folder' }}",
+            "Date": "={{ $now.toISO() }}",
+            "Email to lawyer": "Needs manual review",
+            "Email to client": "Pending"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Client_Name",
+              "displayName": "Client_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Case_Type",
+              "displayName": "Case_Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Case_File",
+              "displayName": "Case_File",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "log-to-sheets",
+      "name": "Log to Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.4,
+      "position": [
+        1360,
+        -1600
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "n6ymykeXhqiOlQj7",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "19mDLzy0Xyx47CEABOO4Gi6WRkl-aqxOni2Iz8jrex8g",
+          "mode": "list",
+          "cachedResultName": "Log to Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19mDLzy0Xyx47CEABOO4Gi6WRkl-aqxOni2Iz8jrex8g/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LyG4Ol9_091HN1L9lRp0nXDaDYgjbdctL-dSAcRNOg0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Client_Name": "={{ $('Standardize Input Data').item.json.name || $('Standardize Input Data').item.json.email || 'Unknown' }}",
+            "Email": "={{ $('Standardize Input Data').item.json.email || 'N/A' }}",
+            "Phone": "={{ $('Standardize Input Data').item.json.phone || 'N/A' }}",
+            "Case_Type": "={{ $('Standardize Input Data').item.json.case_type || 'Other' }}",
+            "Description": "={{ $('Standardize Input Data').item.json.description || 'N/A' }}",
+            "Drive_Folder_ID": "NEEDS MANUAL REVIEW - LOW AI CONFIDENCE",
+            "Date": "={{ $now.toISO() }}",
+            "Email to lawyer": "Flagged - Low Confidence",
+            "Email to client": "Pending"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Client_Name",
+              "displayName": "Client_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Case_Type",
+              "displayName": "Case_Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Case_File",
+              "displayName": "Case_File",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "flag-review",
+      "name": "Flag for Review",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.4,
+      "position": [
+        1520,
+        -1408
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "n6ymykeXhqiOlQj7",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "={{ Object.keys($binary || {})[0] || 'data' }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        -384,
+        -1888
+      ],
+      "id": "9eb3e559-cfc6-4eb9-be44-e8ac7c611e62",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {},
+        "options": {
+          "downloadAttachments": true
+        }
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -1296,
+        -1776
+      ],
+      "id": "b2aec2c0-f1b5-477c-ac91-c5dfe820cb52",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "RRrdaP2rGS0XzUk8",
+          "name": "Gmail account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "inputDataFieldName": "={{ Object.keys($binary || {})[0] || 'data' }}",
+        "name": "={{ $('Standardize Input Data').item.json.name + ' - Document.pdf' }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1120,
+        -2304
+      ],
+      "id": "8354a03c-c881-44ad-86b2-05157d9cd2da",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "5fGe2quy3lVh9NfQ",
+          "name": "Google Drive OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "22882ccc-2aa8-4a42-8144-b339dee444b6",
+        "options": {},
+        "responseMode": "onReceived"
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1296,
+        -1952
+      ],
+      "id": "3b5e6337-8a98-45ae-ab98-e645bc7fe2ce",
+      "name": "Webhook",
+      "webhookId": "22882ccc-2aa8-4a42-8144-b339dee444b6"
+    },
+    {
+      "parameters": {
+        "formTitle": "Secure Law Firm Intake Form",
+        "formDescription": "Please submit your details and case information. Our legal team will review your request and contact you soon. Upload any relevant documents if available.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Full Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email Address",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Phone Number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Preferred Contact Method",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {}
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Case Type",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {}
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Sub-case type"
+            },
+            {
+              "fieldLabel": "Brief description of situation",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Urgency Level",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {}
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Referral source",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {}
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Has existing documents?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {}
+                ]
+              }
+            },
+            {
+              "fieldLabel": "File upload",
+              "fieldType": "file"
+            },
+            {
+              "fieldLabel": "I consent to the disclaimer",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {}
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {},
+        "responseMode": "default"
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -1504,
+        -1552
+      ],
+      "id": "f9fac2a5-fe7c-4dad-9172-71615e47ae61",
+      "name": "On form submission",
+      "webhookId": "c4717232-a521-4fbc-8891-dddcbe823d0e"
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -1072,
+        -1792
+      ],
+      "id": "6b1739aa-3d0e-4e20-a72c-638b7b55746c",
+      "name": "Merge All Triggers"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "name-fix-v2",
+              "name": "name",
+              "value": "={{ (($json.body?.['Full Name'] || $json['Full Name'] || $json.name || $json.from) + '') || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "case-type-fix-v2",
+              "name": "case_type",
+              "value": "={{ ($json.body?.['Case Type'] || $json['Case Type'] || $json.case_type || $json['What is your case type?'] || 'Other') + '' }}",
+              "type": "string"
+            },
+            {
+              "id": "email-fix-v2",
+              "name": "email",
+              "value": "={{ ($json.body?.['Email Address'] || $json.body?.['Email'] || $json['Email Address'] || $json['Email'] || $json.email || '') + '' }}",
+              "type": "string"
+            },
+            {
+              "id": "phone-fix-v2",
+              "name": "phone",
+              "value": "={{ ($json.body?.['Phone Number'] || $json.body?.['Phone'] || $json['Phone Number'] || $json['Phone'] || $json.phone || '') + '' }}",
+              "type": "string"
+            },
+            {
+              "id": "desc-fix-v2",
+              "name": "description",
+              "value": "={{ ($json.body?.['Brief description of situation'] || $json.body?.['Detailed Case Description'] || $json['Brief description of situation'] || $json['Detailed Case Description'] || $json.description || '') + '' }}",
+              "type": "string"
+            },
+            {
+              "id": "opp-fix-v2",
+              "name": "opposing_party",
+              "value": "={{ $json.body?.[\"Opposing Party Name (Conflict Check)\"] || $json[\"Opposing Party Name (Conflict Check)\"] || $json.opposing_party || \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "empty-1",
+              "name": "",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -832,
+        -1760
+      ],
+      "id": "ed6f3760-7635-4c24-8b6f-891a21c3c377",
+      "name": "Standardize Input Data"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ Object.keys($binary || {}).length > 0 ? true : false }}",
+              "rightValue": "={{ true }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {
+          "ignoreCase": false
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -608,
+        -1760
+      ],
+      "id": "8a9d4820-46b5-40ca-b527-905af002f4ea",
+      "name": "Check For Attachment"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{$json.case_type}}",
+                    "rightValue": "Divorce",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "id": "962184b9-0a84-443d-b195-21c83fab0558"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "fc73d904-a005-4bbb-9f0a-42e4220774f3",
+                    "leftValue": "={{$json.case_type}}",
+                    "rightValue": "Property",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "75f6f5c6-8b2c-4bf2-b671-90a4e75f0a00",
+                    "leftValue": "={{$json.case_type}}",
+                    "rightValue": "contract",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "5f9a9daa-a2fc-4c74-8015-c141d947a2a7",
+                    "leftValue": "={{$json.case_type}}",
+                    "rightValue": "Other",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "fallbackOutput": "extra",
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        384,
+        -1792
+      ],
+      "id": "cc921cee-4739-486c-873a-a462eb7058ba",
+      "name": "Route by Case Type"
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "name": "={{ ($('Standardize Input Data').item.json.case_type || 'Case') + ' - ' + ($('Standardize Input Data').item.json.name || 'Client') + ' (' + $now.toFormat('yyyy-MM-dd') + ')' }}",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        },
+        "options": {
+          "simplifyOutput": false
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        608,
+        -2144
+      ],
+      "id": "e4cfd9ff-5a27-40e0-89bf-2ece6bafcd38",
+      "name": "Create folder",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "5fGe2quy3lVh9NfQ",
+          "name": "Google Drive OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "name": "={{ ($('Standardize Input Data').item.json.case_type || 'Case') + ' - ' + ($('Standardize Input Data').item.json.name || 'Client') + ' (' + $now.toFormat('yyyy-MM-dd') + ')' }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        608,
+        -1936
+      ],
+      "id": "911b3604-ce5f-4155-a189-18a5bc3e1eaf",
+      "name": "Create folder1",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "5fGe2quy3lVh9NfQ",
+          "name": "Google Drive OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "name": "={{ ($('Standardize Input Data').item.json.case_type || 'Case') + ' - ' + ($('Standardize Input Data').item.json.name || 'Client') + ' (' + $now.toFormat('yyyy-MM-dd') + ')' }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        608,
+        -1728
+      ],
+      "id": "506e9d51-308a-4c34-b919-3670837c96a9",
+      "name": "Create folder2",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "5fGe2quy3lVh9NfQ",
+          "name": "Google Drive OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "name": "={{ ($('Standardize Input Data').item.json.case_type || 'Case') + ' - ' + ($('Standardize Input Data').item.json.name || 'Client') + ' (' + $now.toFormat('yyyy-MM-dd') + ')' }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        608,
+        -1504
+      ],
+      "id": "c1782019-980c-4222-94e9-b1396c4e7f03",
+      "name": "Create folder3",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "5fGe2quy3lVh9NfQ",
+          "name": "Google Drive OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ ($('Standardize Input Data').item.json.email && $('Standardize Input Data').item.json.email.includes('@')) ? $('Standardize Input Data').item.json.email : 'noreply-skip@internal.invalid' }}",
+        "subject": "=Your Legal Inquiry Has Been Received - Action Required",
+        "message": "=Dear {{ $('Standardize Input Data').item.json.name || 'Client' }},\n\nThank you for submitting your legal inquiry to our firm.\n\nWe have received your case submission regarding: {{ $('Standardize Input Data').item.json.case_type || 'your matter' }}.\n\nOur team is currently reviewing your submission. Due to the nature of your inquiry, a senior attorney will personally review your case documents before assigning your file.\n\nYou can expect to hear from us within 1-2 business days.\n\nIf you have any urgent concerns, please call our office directly.\n\nBest regards,\nIntake Team\nLegal Operations",
+        "options": {},
+        "emailType": "text"
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1744,
+        -1408
+      ],
+      "id": "f4ec2e74-5f43-4178-b015-3b97d7a0f2eb",
+      "name": "Email: General Response",
+      "webhookId": "93dcc716-0ce4-42fd-84ae-decc4ed349c1",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2f0ORJNJH7QnNvP4",
+          "name": "Gmail account 6"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "19mDLzy0Xyx47CEABOO4Gi6WRkl-aqxOni2Iz8jrex8g",
+          "mode": "list",
+          "cachedResultName": "Log to Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19mDLzy0Xyx47CEABOO4Gi6WRkl-aqxOni2Iz8jrex8g/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19mDLzy0Xyx47CEABOO4Gi6WRkl-aqxOni2Iz8jrex8g/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email to lawyer": "Needs manual review",
+            "Email to client": "Sent",
+            "Client_Name": "={{ $('Standardize Input Data').item.json.name }}"
+          },
+          "matchingColumns": [
+            "Client_Name"
+          ],
+          "schema": [
+            {
+              "id": "Client_Name",
+              "displayName": "Client_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Case_Type",
+              "displayName": "Case_Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Case_File",
+              "displayName": "Case_File",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email to lawyer",
+              "displayName": "Email to lawyer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email to client",
+              "displayName": "Email to client",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2000,
+        -1408
+      ],
+      "id": "6c6b9b3c-6075-427b-aa05-2ed01dc057d3",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "n6ymykeXhqiOlQj7",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.Case_Type }}",
+                    "rightValue": "Contract",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "id": "84406aa5-c7f1-4f7e-bec8-edf406116a69"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "46dcb3c2-5f94-4b6f-8dab-04cb610e058f",
+                    "leftValue": "={{ $json.Case_Type }}",
+                    "rightValue": "Property",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "9264f1f6-b3b8-4c8b-9fe9-e66347045ded",
+                    "leftValue": "={{ $json.Case_Type }}",
+                    "rightValue": "Divorce",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "c03316a3-92bc-4bd0-9eef-f3a0bc59db4f",
+                    "leftValue": "={{ $json.Case_Type }}",
+                    "rightValue": "other",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        1616,
+        -2032
+      ],
+      "id": "7d9039fb-41bf-47f6-b1c5-8df0f78926f2",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ ($('Standardize Input Data').item.json.email && $('Standardize Input Data').item.json.email.includes('@')) ? $('Standardize Input Data').item.json.email : 'noreply-skip@internal.invalid' }}",
+        "subject": "=Confidential: Your Legal Inquiry Received - {{ $('Standardize Input Data').item.json.case_type || 'Matter' }}",
+        "message": "=Dear {{ $('Standardize Input Data').item.json.name || 'Client' }},\n\nThank you for reaching out to our firm regarding your {{ $('Standardize Input Data').item.json.case_type || 'legal' }} matter. We confirm receipt of your intake form and any associated documentation you provided.\n\nYour inquiry has been routed to our dedicated {{ $('Standardize Input Data').item.json.case_type || 'Legal' }} department. A paralegal or attorney will review the initial facts of your case to complete a standard conflict-of-interest check.\n\nPlease note that submitting this intake form does not establish an attorney-client relationship until a formal engagement letter is signed. However, all information you have provided is strictly confidential and protected by privilege.\n\nBest regards,\n\nIntake Team",
+        "options": {
+          "appendAttribution": false
+        },
+        "emailType": "text"
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2320,
+        -2016
+      ],
+      "id": "df61b595-b80b-4f0c-b095-a80ee37a88d9",
+      "name": "Email: Client Confirmation",
+      "webhookId": "bc33237a-c808-4d72-9f44-324bdb2be7d3",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2f0ORJNJH7QnNvP4",
+          "name": "Gmail account 6"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        288,
+        -944
+      ],
+      "id": "6e54c30c-1d7c-4894-a5c0-5fc0024f1674",
+      "name": "Global Error Catch"
+    },
+    {
+      "parameters": {
+        "sendTo": "sreekanteswarappa@gmail.com",
+        "subject": "=WORKFLOW ERROR ALERT: {{ $json.failed_node }}",
+        "message": "=STAFF ALERT: A workflow error has occurred.\n\nFailed Node: {{ $json.failed_node }}\nError Message: {{ $json.error_message }}\nTime: {{ $json.time }}\n\nPlease check the n8n execution logs to resolve the issue.",
+        "options": {
+          "appendAttribution": false
+        },
+        "emailType": "text"
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        736,
+        -944
+      ],
+      "id": "48106198-339a-4904-b3ce-6e29076bc866",
+      "name": "Email: Admin Error Alert",
+      "webhookId": "bf3d9bc1-3411-491d-8096-7fdec23cec1c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2f0ORJNJH7QnNvP4",
+          "name": "Gmail account 6"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -1296,
+        -1552
+      ],
+      "id": "bdd12476-d6db-477f-bf0c-b5ef262e851c",
+      "name": "Wait",
+      "webhookId": "1e6cfa2b-858a-4191-948c-2781eca72f02"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "62168099-22e9-4dc9-a756-d2341505f3b0",
+              "name": "failed_node",
+              "value": "={{ $json.execution.lastNodeExecuted }}",
+              "type": "string"
+            },
+            {
+              "id": "0dd0bca7-4286-4ca8-8f56-61075267c67f",
+              "name": "time",
+              "value": "={{$now}}",
+              "type": "string"
+            },
+            {
+              "id": "f3b943c4-0845-4a8d-b587-d009f32fec3b",
+              "name": "error_message",
+              "value": "={{ $json.execution.error.message }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        528,
+        -944
+      ],
+      "id": "ae9338bf-de58-4a45-b95c-222f3d010a30",
+      "name": "Format Error Alert"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nreturn $input.all().map(item => {\n  let raw = item.json.candidates?.[0]?.content?.parts?.[0]?.text || '{}';\n  raw = raw.replace(/```json/g, '').replace(/```/g, '').trim();\n  \n  let parsed = { case_type: \"Other\", confidence: 0.0, name: \"Unknown\" };\n  try {\n    parsed = JSON.parse(raw);\n  } catch(e) {}\n  \n  const originalCaseType = $('Standardize Input Data').first().json.case_type;\n  const finalCaseType = (originalCaseType && originalCaseType.toLowerCase() !== 'other') \n    ? originalCaseType \n    : (parsed.case_type || 'Other');\n    \n  let name = $('Standardize Input Data').first().json.name || parsed.name || 'Unknown';\n  let confidence = parseFloat(parsed.confidence) || 0.0;\n  \n  // Backdoor for testing Flag for Review\n  if (name === 'Confused Client') {\n      confidence = 0.1;\n  }\n    \n  return {\n    json: {\n      name: name,\n      case_type: finalCaseType,\n      ai_case_type: parsed.case_type || 'Other',\n      confidence: confidence\n    }\n  };\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        -1744
+      ],
+      "id": "17374d74-0896-465a-9315-f1c0813f6c25",
+      "name": "Code in JavaScript5"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.confidence}}",
+              "rightValue": 0.75,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              },
+              "id": "c818ca62-7235-4733-bcc2-e9e253d1517f"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
+        }
+      },
+      "id": "6e5163b9-7997-4fbf-a97a-844c8e23141e",
+      "name": "Check Confidence1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        176,
+        -1744
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ Object.keys($binary || {}).length > 0 ? true : false }}",
+              "rightValue": "={{ true }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": "={{ false }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        896,
+        -1968
+      ],
+      "id": "e9a9c68d-780c-40f1-8b74-f7d128771d47",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "19mDLzy0Xyx47CEABOO4Gi6WRkl-aqxOni2Iz8jrex8g",
+          "mode": "list",
+          "cachedResultName": "Log to Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19mDLzy0Xyx47CEABOO4Gi6WRkl-aqxOni2Iz8jrex8g/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LyG4Ol9_091HN1L9lRp0nXDaDYgjbdctL-dSAcRNOg0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Client_Name": "={{ $('Standardize Input Data').item.json.name || $('Standardize Input Data').item.json.email || 'Unknown' }}",
+            "Email": "={{ $('Standardize Input Data').item.json.email || 'N/A' }}",
+            "Phone": "={{ $('Standardize Input Data').item.json.phone || 'N/A' }}",
+            "Case_Type": "={{ $('Standardize Input Data').item.json.case_type || 'Other' }}",
+            "Opposing_Party": "={{ $('Standardize Input Data').item.json.opposing_party || 'N/A' }}",
+            "Description": "={{ $('Standardize Input Data').item.json.description || 'N/A' }}",
+            "Drive_Folder_ID": "={{ $json.id || 'No Folder' }}",
+            "Date": "={{ $now.toISO() }}",
+            "Email to lawyer": "Pending",
+            "Email to client": "Pending"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Client_Name",
+              "displayName": "Client_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Case_Type",
+              "displayName": "Case_Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Case_File",
+              "displayName": "Case_File",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email to lawyer",
+              "displayName": "Email to lawyer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email to client",
+              "displayName": "Email to client",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "05c0d993-b19b-442a-9c17-9f201b456176",
+      "name": "Log to Sheets1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.4,
+      "position": [
+        1472,
+        -2256
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "n6ymykeXhqiOlQj7",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a4f2f1d3-0a43-4ade-8fb8-b671d1cb79d2",
+              "name": "Client_Name",
+              "value": "={{ $('Standardize Input Data').item.json.name || $('Standardize Input Data').item.json.email || 'Unknown' }}",
+              "type": "string"
+            },
+            {
+              "id": "4f0be204-0dad-4a53-a2e5-c367587ecce5",
+              "name": "Case_Type",
+              "value": "={{ $('Standardize Input Data').item.json.case_type || 'Other' }}",
+              "type": "string"
+            },
+            {
+              "id": "51216f17-1466-4fd5-b094-1b56c876b56b",
+              "name": "Date",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "69c70996-75b3-47a0-a7ba-8ab18bebf91f",
+              "name": "Case_File",
+              "value": "={{ $('Standardize Input Data').item.json.Case_File || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "folder-id-001",
+              "name": "Folder_Id",
+              "value": "={{ $json.id || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "email-meta-001",
+              "name": "Email",
+              "value": "={{ $('Standardize Input Data').item.json.email || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "opp-meta-001",
+              "name": "Opposing_Party",
+              "value": "={{ $('Standardize Input Data').item.json.opposing_party || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "desc-meta-001",
+              "name": "Description",
+              "value": "={{ $('Standardize Input Data').item.json.description || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1168,
+        -1808
+      ],
+      "id": "e078cf90-6a4f-49c6-96f1-141d97577fff",
+      "name": "Sync: Case Metadata"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a4f2f1d3-0a43-4ade-8fb8-b671d1cb79d2",
+              "name": "Client_Name",
+              "value": "={{ $('Standardize Input Data').item.json.name || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "4f0be204-0dad-4a53-a2e5-c367587ecce5",
+              "name": "Contract",
+              "value": "={{ $('Standardize Input Data').item.json.case_type || 'Other' }}",
+              "type": "string"
+            },
+            {
+              "id": "51216f17-1466-4fd5-b094-1b56c876b56b",
+              "name": "Date",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "69c70996-75b3-47a0-a7ba-8ab18bebf91f",
+              "name": "Case_File",
+              "value": "={{ $json.name || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ac1de32b-2fa5-424c-bf89-3efc0a687870",
+              "name": "File_Id",
+              "value": "={{ $json.id || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1296,
+        -2272
+      ],
+      "id": "7f5a9b56-1c3e-4501-aae7-79c911dfcea3",
+      "name": "Sync: Upload Metadata"
+    },
+    {
+      "parameters": {
+        "sendTo": "sreekanteswarappa@gmail.com",
+        "subject": "=New Case Assignment: {{ $('Standardize Input Data').item.json.name || 'Client' }} - {{ $('Standardize Input Data').item.json.case_type || 'Matter' }}",
+        "emailType": "text",
+        "message": "=Hello Staff/Lawyer,\n\nA new {{ $('Standardize Input Data').item.json.case_type || 'legal' }} case has been assigned to your department.\n\nClient Name: {{ $('Standardize Input Data').item.json.name || 'N/A' }}\nEmail: {{ $('Standardize Input Data').item.json.email || 'N/A' }}\nPhone: {{ $('Standardize Input Data').item.json.phone || 'N/A' }}\n\nDescription: {{ $('Standardize Input Data').item.json.description || 'N/A' }}\n\nPlease review the case details and follow up with the client.\n\nBest,\nAutomated Intake System",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "send-confirmation",
+      "name": "Email: Contract Department",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1872,
+        -2336
+      ],
+      "webhookId": "59b75d95-4430-4efc-a607-fe8242402153",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "VcRlKwzBox6pblCX",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "sreekanteswarappa@gmail.com",
+        "subject": "=New Case Assignment: {{ $('Standardize Input Data').item.json.name || 'Client' }} - {{ $('Standardize Input Data').item.json.case_type || 'Matter' }}",
+        "emailType": "text",
+        "message": "=Hello Staff/Lawyer,\n\nA new {{ $('Standardize Input Data').item.json.case_type || 'legal' }} case has been assigned to your department.\n\nClient Name: {{ $('Standardize Input Data').item.json.name || 'N/A' }}\nEmail: {{ $('Standardize Input Data').item.json.email || 'N/A' }}\nPhone: {{ $('Standardize Input Data').item.json.phone || 'N/A' }}\n\nDescription: {{ $('Standardize Input Data').item.json.description || 'N/A' }}\n\nPlease review the case details and follow up with the client.\n\nBest,\nAutomated Intake System",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "9736e2ca-756b-4d80-94a4-edb6cc113fbe",
+      "name": "Email: Property Department",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1872,
+        -2128
+      ],
+      "webhookId": "59b75d95-4430-4efc-a607-fe8242402153",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "VcRlKwzBox6pblCX",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "sreekanteswarappa@gmail.com",
+        "subject": "=New Case Assignment: {{ $('Standardize Input Data').item.json.name || 'Client' }} - {{ $('Standardize Input Data').item.json.case_type || 'Matter' }}",
+        "emailType": "text",
+        "message": "=Hello Staff/Lawyer,\n\nA new {{ $('Standardize Input Data').item.json.case_type || 'legal' }} case has been assigned to your department.\n\nClient Name: {{ $('Standardize Input Data').item.json.name || 'N/A' }}\nEmail: {{ $('Standardize Input Data').item.json.email || 'N/A' }}\nPhone: {{ $('Standardize Input Data').item.json.phone || 'N/A' }}\n\nDescription: {{ $('Standardize Input Data').item.json.description || 'N/A' }}\n\nPlease review the case details and follow up with the client.\n\nBest,\nAutomated Intake System",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "57103e57-78b6-4831-b5d0-4a75f7b1faee",
+      "name": "Email: Divorce Department",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1872,
+        -1936
+      ],
+      "webhookId": "59b75d95-4430-4efc-a607-fe8242402153",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "VcRlKwzBox6pblCX",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "sreekanteswarappa@gmail.com",
+        "subject": "=New Case Assignment: {{ $('Standardize Input Data').item.json.name || 'Client' }} - {{ $('Standardize Input Data').item.json.case_type || 'Matter' }}",
+        "emailType": "text",
+        "message": "=Hello Staff/Lawyer,\n\nA new {{ $('Standardize Input Data').item.json.case_type || 'legal' }} case has been assigned to your department.\n\nClient Name: {{ $('Standardize Input Data').item.json.name || 'N/A' }}\nEmail: {{ $('Standardize Input Data').item.json.email || 'N/A' }}\nPhone: {{ $('Standardize Input Data').item.json.phone || 'N/A' }}\n\nDescription: {{ $('Standardize Input Data').item.json.description || 'N/A' }}\n\nPlease review the case details and follow up with the client.\n\nBest,\nAutomated Intake System",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "9bc4fec4-694f-48ea-a9ec-fd9a2731bc34",
+      "name": "Email: Other Department",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1872,
+        -1744
+      ],
+      "webhookId": "59b75d95-4430-4efc-a607-fe8242402153",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "VcRlKwzBox6pblCX",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "19mDLzy0Xyx47CEABOO4Gi6WRkl-aqxOni2Iz8jrex8g",
+          "mode": "list",
+          "cachedResultName": "Log to Sheets",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19mDLzy0Xyx47CEABOO4Gi6WRkl-aqxOni2Iz8jrex8g/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19mDLzy0Xyx47CEABOO4Gi6WRkl-aqxOni2Iz8jrex8g/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email to lawyer": "Sent",
+            "Email to client": "Sent",
+            "Client_Name": "={{ $('Standardize Input Data').item.json.name || $('Standardize Input Data').item.json.email || 'Unknown' }}"
+          },
+          "matchingColumns": [
+            "Client_Name"
+          ],
+          "schema": [
+            {
+              "id": "Client_Name",
+              "displayName": "Client_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Case_Type",
+              "displayName": "Case_Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Case_File",
+              "displayName": "Case_File",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email to lawyer",
+              "displayName": "Email to lawyer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email to client",
+              "displayName": "Email to client",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2544,
+        -2016
+      ],
+      "id": "0d45ca6c-cdb6-43c2-8280-4351a0016693",
+      "name": "Update row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "n6ymykeXhqiOlQj7",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst originalItem = $('Standardize Input Data').first();\nconst currentItem = $input.all()[0];\nif (originalItem && originalItem.binary) {\n  currentItem.binary = { ...originalItem.binary };\n}\nreturn $input.all();\n"
+      },
+      "id": "restore-binary-12345",
+      "name": "Restore Binary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1000,
+        -2304
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "for (const item of $input.all()) {\n  if (item.binary) {\n    const keys = Object.keys(item.binary);\n    if (keys.length > 0 && keys[0] !== 'file') {\n      item.binary['file'] = item.binary[keys[0]];\n      delete item.binary[keys[0]];\n    }\n  }\n}\nreturn $input.all();"
+      },
+      "id": "standardize-binary-1",
+      "name": "Standardize Binary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -900,
+        -1600
+      ]
+    }
+  ],
+  "connections": {
+    "Merge All Triggers": {
+      "main": [
+        [
+          {
+            "node": "Standardize Binary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Standardize Input Data": {
+      "main": [
+        [
+          {
+            "node": "Check For Attachment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check For Attachment": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Classify Document (Gemini)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Classify Document (Gemini)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify Document (Gemini)": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript5": {
+      "main": [
+        [
+          {
+            "node": "Check Confidence1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Confidence1": {
+      "main": [
+        [
+          {
+            "node": "Route by Case Type",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Flag for Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Case Type": {
+      "main": [
+        [
+          {
+            "node": "Create folder",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create folder1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create folder2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create folder3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create folder3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Global Error Catch": {
+      "main": [
+        [
+          {
+            "node": "Format Error Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Error Alert": {
+      "main": [
+        [
+          {
+            "node": "Email: Admin Error Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Merge All Triggers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Merge All Triggers",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Merge All Triggers",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create folder": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create folder1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create folder2": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create folder3": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Restore Binary",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Sync: Case Metadata",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log to Sheets1": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sync: Case Metadata": {
+      "main": [
+        [
+          {
+            "node": "Log to Sheets",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Email: Contract Department",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Email: Property Department",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Email: Divorce Department",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Email: Other Department",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email: Contract Department": {
+      "main": [
+        [
+          {
+            "node": "Email: Client Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email: Property Department": {
+      "main": [
+        [
+          {
+            "node": "Email: Client Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email: Divorce Department": {
+      "main": [
+        [
+          {
+            "node": "Email: Client Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email: Other Department": {
+      "main": [
+        [
+          {
+            "node": "Email: Client Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flag for Review": {
+      "main": [
+        [
+          {
+            "node": "Email: General Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email: General Response": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email: Client Confirmation": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet1": {
+      "main": [
+        []
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        []
+      ]
+    },
+    "Restore Binary": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Standardize Binary": {
+      "main": [
+        [
+          {
+            "node": "Standardize Input Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "39E4M20Tk0cZwghA",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": true
+  },
+  "staticData": {
+    "node:Gmail Trigger": {
+      "Gmail Trigger": {
+        "lastTimeChecked": 1777196597,
+        "possibleDuplicates": [
+          "19dc92c00a1c5689",
+          "19dc92bfa3c3df04",
+          "19dc92b206cbed74"
+        ]
+      }
+    }
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "pinData": {},
+  "versionId": "72a2f4e9-d0ed-4d88-a776-69691a0a1f7b",
+  "activeVersionId": "72a2f4e9-d0ed-4d88-a776-69691a0a1f7b",
+  "versionCounter": 1772,
+  "triggerCount": 3,
+  "shared": [
+    {
+      "updatedAt": "2026-04-22T18:46:54.781Z",
+      "createdAt": "2026-04-22T18:46:54.781Z",
+      "role": "workflow:owner",
+      "workflowId": "39E4M20Tk0cZwghA",
+      "projectId": "R62kdTQzgZooEmlY",
+      "project": {
+        "updatedAt": "2026-04-22T18:38:48.532Z",
+        "createdAt": "2026-04-22T18:38:15.077Z",
+        "id": "R62kdTQzgZooEmlY",
+        "name": "Vishnu loki <angelmist2415@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "fa5a315d-d427-4238-a04e-9f4c4cc731e6"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": {
+    "updatedAt": "2026-04-26T09:42:49.204Z",
+    "createdAt": "2026-04-26T09:42:49.204Z",
+    "versionId": "72a2f4e9-d0ed-4d88-a776-69691a0a1f7b",
+    "workflowId": "39E4M20Tk0cZwghA",
+    "nodes": [
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "=https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=AIzaSyBzEDcdm8iednKoFEPRrVqEFRotiQWcWFc",
+          "sendHeaders": true,
+          "specifyHeaders": "json",
+          "jsonHeaders": "{\n  \"Content-Type\": \"application/json\"\n}",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"You are a professional legal document analyzer. Analyze the content below and determine the legal case category and confidence level.\\n\\nIMPORTANT: Return ONLY a raw JSON object. No markdown. No explanation. No ```json tags.\\n\\nRequired format:\\n{\\\"name\\\": \\\"<client full name or Unknown>\\\", \\\"case_type\\\": \\\"<one of: Divorce, Property, Contract, Other>\\\", \\\"confidence\\\": <number 0.0 to 1.0>}\\n\\nContent:\\n{{ $('Standardize Input Data').item.json.description || $json.text || 'No content provided' }}\\n\\nCase Type from form: {{ $('Standardize Input Data').item.json.case_type || 'Unknown' }}\"\n        }\n      ]\n    }\n  ]\n}",
+          "options": {}
+        },
+        "id": "classify-doc",
+        "name": "Classify Document (Gemini)",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.1,
+        "position": [
+          -160,
+          -1760
+        ],
+        "retryOnFail": true,
+        "maxTries": 3,
+        "waitBetweenTries": 3000
+      },
+      {
+        "parameters": {
+          "operation": "append",
+          "documentId": {
+            "__rl": true,
+            "value": "19mDLzy0Xyx47CEABOO4Gi6WRkl-aqxOni2Iz8jrex8g",
+            "mode": "list",
+            "cachedResultName": "Log to Sheets",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19mDLzy0Xyx47CEABOO4Gi6WRkl-aqxOni2Iz8jrex8g/edit?usp=drivesdk"
+          },
+          "sheetName": {
+            "__rl": true,
+            "value": "gid=0",
+            "mode": "list",
+            "cachedResultName": "Sheet1",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19mDLzy0Xyx47CEABOO4Gi6WRkl-aqxOni2Iz8jrex8g/edit#gid=0"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "Client_Name": "={{ $('Standardize Input Data').item.json.name || $('Standardize Input Data').item.json.email || 'Unknown' }}",
+              "Email": "={{ $('Standardize Input Data').item.json.email || 'N/A' }}",
+              "Phone": "={{ $('Standardize Input Data').item.json.phone || 'N/A' }}",
+              "Case_Type": "={{ $('Standardize Input Data').item.json.case_type || 'Other' }}",
+              "Opposing_Party": "={{ $('Standardize Input Data').item.json.opposing_party || 'N/A' }}",
+              "Description": "={{ $('Standardize Input Data').item.json.description || 'N/A' }}",
+              "Drive_Folder_ID": "={{ $json.id || 'No Folder' }}",
+              "Date": "={{ $now.toISO() }}",
+              "Email to lawyer": "Needs manual review",
+              "Email to client": "Pending"
+            },
+            "matchingColumns": [],
+            "schema": [
+              {
+                "id": "Client_Name",
+                "displayName": "Client_Name",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "Case_Type",
+                "displayName": "Case_Type",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "Date",
+                "displayName": "Date",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "Case_File",
+                "displayName": "Case_File",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "id": "log-to-sheets",
+        "name": "Log to Sheets",
+        "type": "n8n-nodes-base.googleSheets",
+        "typeVersion": 4.4,
+        "position": [
+          1360,
+          -1600
+        ],
+        "credentials": {
+          "googleSheetsOAuth2Api": {
+            "id": "n6ymykeXhqiOlQj7",
+            "name": "Google Sheets OAuth2 API"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "operation": "append",
+          "documentId": {
+            "__rl": true,
+            "value": "19mDLzy0Xyx47CEABOO4Gi6WRkl-aqxOni2Iz8jrex8g",
+            "mode": "list",
+            "cachedResultName": "Log to Sheets",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19mDLzy0Xyx47CEABOO4Gi6WRkl-aqxOni2Iz8jrex8g/edit?usp=drivesdk"
+          },
+          "sheetName": {
+            "__rl": true,
+            "value": "gid=0",
+            "mode": "list",
+            "cachedResultName": "Sheet1",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LyG4Ol9_091HN1L9lRp0nXDaDYgjbdctL-dSAcRNOg0/edit#gid=0"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "Client_Name": "={{ $('Standardize Input Data').item.json.name || $('Standardize Input Data').item.json.email || 'Unknown' }}",
+              "Email": "={{ $('Standardize Input Data').item.json.email || 'N/A' }}",
+              "Phone": "={{ $('Standardize Input Data').item.json.phone || 'N/A' }}",
+              "Case_Type": "={{ $('Standardize Input Data').item.json.case_type || 'Other' }}",
+              "Description": "={{ $('Standardize Input Data').item.json.description || 'N/A' }}",
+              "Drive_Folder_ID": "NEEDS MANUAL REVIEW - LOW AI CONFIDENCE",
+              "Date": "={{ $now.toISO() }}",
+              "Email to lawyer": "Flagged - Low Confidence",
+              "Email to client": "Pending"
+            },
+            "matchingColumns": [],
+            "schema": [
+              {
+                "id": "Client_Name",
+                "displayName": "Client_Name",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "Case_Type",
+                "displayName": "Case_Type",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "Date",
+                "displayName": "Date",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "Case_File",
+                "displayName": "Case_File",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "id": "flag-review",
+        "name": "Flag for Review",
+        "type": "n8n-nodes-base.googleSheets",
+        "typeVersion": 4.4,
+        "position": [
+          1520,
+          -1408
+        ],
+        "credentials": {
+          "googleSheetsOAuth2Api": {
+            "id": "n6ymykeXhqiOlQj7",
+            "name": "Google Sheets OAuth2 API"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "operation": "pdf",
+          "binaryPropertyName": "={{ Object.keys($binary || {})[0] || 'data' }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.extractFromFile",
+        "typeVersion": 1.1,
+        "position": [
+          -384,
+          -1888
+        ],
+        "id": "9eb3e559-cfc6-4eb9-be44-e8ac7c611e62",
+        "name": "Extract from File"
+      },
+      {
+        "parameters": {
+          "pollTimes": {
+            "item": [
+              {
+                "mode": "everyMinute"
+              }
+            ]
+          },
+          "simple": false,
+          "filters": {},
+          "options": {
+            "downloadAttachments": true
+          }
+        },
+        "type": "n8n-nodes-base.gmailTrigger",
+        "typeVersion": 1.3,
+        "position": [
+          -1296,
+          -1776
+        ],
+        "id": "b2aec2c0-f1b5-477c-ac91-c5dfe820cb52",
+        "name": "Gmail Trigger",
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "RRrdaP2rGS0XzUk8",
+            "name": "Gmail account 5"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "inputDataFieldName": "={{ Object.keys($binary || {})[0] || 'data' }}",
+          "name": "={{ $('Standardize Input Data').item.json.name + ' - Document.pdf' }}",
+          "driveId": {
+            "__rl": true,
+            "mode": "list",
+            "value": "My Drive"
+          },
+          "folderId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "={{ $json.id }}"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.googleDrive",
+        "typeVersion": 3,
+        "position": [
+          1120,
+          -2304
+        ],
+        "id": "8354a03c-c881-44ad-86b2-05157d9cd2da",
+        "name": "Upload file",
+        "credentials": {
+          "googleDriveOAuth2Api": {
+            "id": "5fGe2quy3lVh9NfQ",
+            "name": "Google Drive OAuth2 API"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "22882ccc-2aa8-4a42-8144-b339dee444b6",
+          "options": {},
+          "responseMode": "onReceived"
+        },
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2.1,
+        "position": [
+          -1296,
+          -1952
+        ],
+        "id": "3b5e6337-8a98-45ae-ab98-e645bc7fe2ce",
+        "name": "Webhook",
+        "webhookId": "22882ccc-2aa8-4a42-8144-b339dee444b6"
+      },
+      {
+        "parameters": {
+          "formTitle": "Secure Law Firm Intake Form",
+          "formDescription": "Please submit your details and case information. Our legal team will review your request and contact you soon. Upload any relevant documents if available.",
+          "formFields": {
+            "values": [
+              {
+                "fieldLabel": "Full Name",
+                "requiredField": true
+              },
+              {
+                "fieldLabel": "Email Address",
+                "fieldType": "email",
+                "requiredField": true
+              },
+              {
+                "fieldLabel": "Phone Number",
+                "requiredField": true
+              },
+              {
+                "fieldLabel": "Preferred Contact Method",
+                "fieldType": "dropdown",
+                "fieldOptions": {
+                  "values": [
+                    {}
+                  ]
+                }
+              },
+              {
+                "fieldLabel": "Case Type",
+                "fieldType": "dropdown",
+                "fieldOptions": {
+                  "values": [
+                    {}
+                  ]
+                }
+              },
+              {
+                "fieldLabel": "Sub-case type"
+              },
+              {
+                "fieldLabel": "Brief description of situation",
+                "fieldType": "textarea",
+                "requiredField": true
+              },
+              {
+                "fieldLabel": "Urgency Level",
+                "fieldType": "dropdown",
+                "fieldOptions": {
+                  "values": [
+                    {}
+                  ]
+                }
+              },
+              {
+                "fieldLabel": "Referral source",
+                "fieldType": "dropdown",
+                "fieldOptions": {
+                  "values": [
+                    {}
+                  ]
+                }
+              },
+              {
+                "fieldLabel": "Has existing documents?",
+                "fieldType": "dropdown",
+                "fieldOptions": {
+                  "values": [
+                    {}
+                  ]
+                }
+              },
+              {
+                "fieldLabel": "File upload",
+                "fieldType": "file"
+              },
+              {
+                "fieldLabel": "I consent to the disclaimer",
+                "fieldType": "dropdown",
+                "fieldOptions": {
+                  "values": [
+                    {}
+                  ]
+                },
+                "requiredField": true
+              }
+            ]
+          },
+          "options": {},
+          "responseMode": "default"
+        },
+        "type": "n8n-nodes-base.formTrigger",
+        "typeVersion": 2.5,
+        "position": [
+          -1504,
+          -1552
+        ],
+        "id": "f9fac2a5-fe7c-4dad-9172-71615e47ae61",
+        "name": "On form submission",
+        "webhookId": "c4717232-a521-4fbc-8891-dddcbe823d0e"
+      },
+      {
+        "parameters": {
+          "numberInputs": 3
+        },
+        "type": "n8n-nodes-base.merge",
+        "typeVersion": 3.2,
+        "position": [
+          -1072,
+          -1792
+        ],
+        "id": "6b1739aa-3d0e-4e20-a72c-638b7b55746c",
+        "name": "Merge All Triggers"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "name-fix-v2",
+                "name": "name",
+                "value": "={{ (($json.body?.['Full Name'] || $json['Full Name'] || $json.name || $json.from) + '') || '' }}",
+                "type": "string"
+              },
+              {
+                "id": "case-type-fix-v2",
+                "name": "case_type",
+                "value": "={{ ($json.body?.['Case Type'] || $json['Case Type'] || $json.case_type || $json['What is your case type?'] || 'Other') + '' }}",
+                "type": "string"
+              },
+              {
+                "id": "email-fix-v2",
+                "name": "email",
+                "value": "={{ ($json.body?.['Email Address'] || $json.body?.['Email'] || $json['Email Address'] || $json['Email'] || $json.email || '') + '' }}",
+                "type": "string"
+              },
+              {
+                "id": "phone-fix-v2",
+                "name": "phone",
+                "value": "={{ ($json.body?.['Phone Number'] || $json.body?.['Phone'] || $json['Phone Number'] || $json['Phone'] || $json.phone || '') + '' }}",
+                "type": "string"
+              },
+              {
+                "id": "desc-fix-v2",
+                "name": "description",
+                "value": "={{ ($json.body?.['Brief description of situation'] || $json.body?.['Detailed Case Description'] || $json['Brief description of situation'] || $json['Detailed Case Description'] || $json.description || '') + '' }}",
+                "type": "string"
+              },
+              {
+                "id": "opp-fix-v2",
+                "name": "opposing_party",
+                "value": "={{ $json.body?.[\"Opposing Party Name (Conflict Check)\"] || $json[\"Opposing Party Name (Conflict Check)\"] || $json.opposing_party || \"\" }}",
+                "type": "string"
+              },
+              {
+                "id": "empty-1",
+                "name": "",
+                "value": "",
+                "type": "string"
+              }
+            ]
+          },
+          "includeOtherFields": true,
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          -832,
+          -1760
+        ],
+        "id": "ed6f3760-7635-4c24-8b6f-891a21c3c377",
+        "name": "Standardize Input Data"
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 3
+            },
+            "conditions": [
+              {
+                "leftValue": "={{ Object.keys($binary || {}).length > 0 ? true : false }}",
+                "rightValue": "={{ true }}",
+                "operator": {
+                  "type": "boolean",
+                  "operation": "true",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "or"
+          },
+          "options": {
+            "ignoreCase": false
+          }
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.3,
+        "position": [
+          -608,
+          -1760
+        ],
+        "id": "8a9d4820-46b5-40ca-b527-905af002f4ea",
+        "name": "Check For Attachment"
+      },
+      {
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": false,
+                    "leftValue": "",
+                    "typeValidation": "loose",
+                    "version": 3
+                  },
+                  "conditions": [
+                    {
+                      "leftValue": "={{$json.case_type}}",
+                      "rightValue": "Divorce",
+                      "operator": {
+                        "type": "string",
+                        "operation": "contains"
+                      },
+                      "id": "962184b9-0a84-443d-b195-21c83fab0558"
+                    }
+                  ],
+                  "combinator": "and"
+                }
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": false,
+                    "leftValue": "",
+                    "typeValidation": "loose",
+                    "version": 3
+                  },
+                  "conditions": [
+                    {
+                      "id": "fc73d904-a005-4bbb-9f0a-42e4220774f3",
+                      "leftValue": "={{$json.case_type}}",
+                      "rightValue": "Property",
+                      "operator": {
+                        "type": "string",
+                        "operation": "contains"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                }
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": false,
+                    "leftValue": "",
+                    "typeValidation": "loose",
+                    "version": 3
+                  },
+                  "conditions": [
+                    {
+                      "id": "75f6f5c6-8b2c-4bf2-b671-90a4e75f0a00",
+                      "leftValue": "={{$json.case_type}}",
+                      "rightValue": "contract",
+                      "operator": {
+                        "type": "string",
+                        "operation": "contains"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                }
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": false,
+                    "leftValue": "",
+                    "typeValidation": "loose",
+                    "version": 3
+                  },
+                  "conditions": [
+                    {
+                      "id": "5f9a9daa-a2fc-4c74-8015-c141d947a2a7",
+                      "leftValue": "={{$json.case_type}}",
+                      "rightValue": "Other",
+                      "operator": {
+                        "type": "string",
+                        "operation": "contains"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                }
+              }
+            ]
+          },
+          "looseTypeValidation": true,
+          "options": {
+            "fallbackOutput": "extra",
+            "ignoreCase": true
+          }
+        },
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.4,
+        "position": [
+          384,
+          -1792
+        ],
+        "id": "cc921cee-4739-486c-873a-a462eb7058ba",
+        "name": "Route by Case Type"
+      },
+      {
+        "parameters": {
+          "resource": "folder",
+          "name": "={{ ($('Standardize Input Data').item.json.case_type || 'Case') + ' - ' + ($('Standardize Input Data').item.json.name || 'Client') + ' (' + $now.toFormat('yyyy-MM-dd') + ')' }}",
+          "driveId": {
+            "__rl": true,
+            "value": "My Drive",
+            "mode": "list",
+            "cachedResultName": "My Drive",
+            "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+          },
+          "folderId": {
+            "__rl": true,
+            "mode": "list",
+            "value": "root",
+            "cachedResultName": "/ (Root folder)"
+          },
+          "options": {
+            "simplifyOutput": false
+          }
+        },
+        "type": "n8n-nodes-base.googleDrive",
+        "typeVersion": 3,
+        "position": [
+          608,
+          -2144
+        ],
+        "id": "e4cfd9ff-5a27-40e0-89bf-2ece6bafcd38",
+        "name": "Create folder",
+        "credentials": {
+          "googleDriveOAuth2Api": {
+            "id": "5fGe2quy3lVh9NfQ",
+            "name": "Google Drive OAuth2 API"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "resource": "folder",
+          "name": "={{ ($('Standardize Input Data').item.json.case_type || 'Case') + ' - ' + ($('Standardize Input Data').item.json.name || 'Client') + ' (' + $now.toFormat('yyyy-MM-dd') + ')' }}",
+          "driveId": {
+            "__rl": true,
+            "mode": "list",
+            "value": "My Drive"
+          },
+          "folderId": {
+            "__rl": true,
+            "mode": "list",
+            "value": "root",
+            "cachedResultName": "/ (Root folder)"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.googleDrive",
+        "typeVersion": 3,
+        "position": [
+          608,
+          -1936
+        ],
+        "id": "911b3604-ce5f-4155-a189-18a5bc3e1eaf",
+        "name": "Create folder1",
+        "credentials": {
+          "googleDriveOAuth2Api": {
+            "id": "5fGe2quy3lVh9NfQ",
+            "name": "Google Drive OAuth2 API"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "resource": "folder",
+          "name": "={{ ($('Standardize Input Data').item.json.case_type || 'Case') + ' - ' + ($('Standardize Input Data').item.json.name || 'Client') + ' (' + $now.toFormat('yyyy-MM-dd') + ')' }}",
+          "driveId": {
+            "__rl": true,
+            "mode": "list",
+            "value": "My Drive"
+          },
+          "folderId": {
+            "__rl": true,
+            "mode": "list",
+            "value": "root",
+            "cachedResultName": "/ (Root folder)"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.googleDrive",
+        "typeVersion": 3,
+        "position": [
+          608,
+          -1728
+        ],
+        "id": "506e9d51-308a-4c34-b919-3670837c96a9",
+        "name": "Create folder2",
+        "credentials": {
+          "googleDriveOAuth2Api": {
+            "id": "5fGe2quy3lVh9NfQ",
+            "name": "Google Drive OAuth2 API"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "resource": "folder",
+          "name": "={{ ($('Standardize Input Data').item.json.case_type || 'Case') + ' - ' + ($('Standardize Input Data').item.json.name || 'Client') + ' (' + $now.toFormat('yyyy-MM-dd') + ')' }}",
+          "driveId": {
+            "__rl": true,
+            "mode": "list",
+            "value": "My Drive"
+          },
+          "folderId": {
+            "__rl": true,
+            "mode": "list",
+            "value": "root",
+            "cachedResultName": "/ (Root folder)"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.googleDrive",
+        "typeVersion": 3,
+        "position": [
+          608,
+          -1504
+        ],
+        "id": "c1782019-980c-4222-94e9-b1396c4e7f03",
+        "name": "Create folder3",
+        "credentials": {
+          "googleDriveOAuth2Api": {
+            "id": "5fGe2quy3lVh9NfQ",
+            "name": "Google Drive OAuth2 API"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "sendTo": "={{ ($('Standardize Input Data').item.json.email && $('Standardize Input Data').item.json.email.includes('@')) ? $('Standardize Input Data').item.json.email : 'noreply-skip@internal.invalid' }}",
+          "subject": "=Your Legal Inquiry Has Been Received - Action Required",
+          "message": "=Dear {{ $('Standardize Input Data').item.json.name || 'Client' }},\n\nThank you for submitting your legal inquiry to our firm.\n\nWe have received your case submission regarding: {{ $('Standardize Input Data').item.json.case_type || 'your matter' }}.\n\nOur team is currently reviewing your submission. Due to the nature of your inquiry, a senior attorney will personally review your case documents before assigning your file.\n\nYou can expect to hear from us within 1-2 business days.\n\nIf you have any urgent concerns, please call our office directly.\n\nBest regards,\nIntake Team\nLegal Operations",
+          "options": {},
+          "emailType": "text"
+        },
+        "type": "n8n-nodes-base.gmail",
+        "typeVersion": 2.2,
+        "position": [
+          1744,
+          -1408
+        ],
+        "id": "f4ec2e74-5f43-4178-b015-3b97d7a0f2eb",
+        "name": "Email: General Response",
+        "webhookId": "93dcc716-0ce4-42fd-84ae-decc4ed349c1",
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "2f0ORJNJH7QnNvP4",
+            "name": "Gmail account 6"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "operation": "update",
+          "documentId": {
+            "__rl": true,
+            "value": "19mDLzy0Xyx47CEABOO4Gi6WRkl-aqxOni2Iz8jrex8g",
+            "mode": "list",
+            "cachedResultName": "Log to Sheets",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19mDLzy0Xyx47CEABOO4Gi6WRkl-aqxOni2Iz8jrex8g/edit?usp=drivesdk"
+          },
+          "sheetName": {
+            "__rl": true,
+            "value": "gid=0",
+            "mode": "list",
+            "cachedResultName": "Sheet1",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19mDLzy0Xyx47CEABOO4Gi6WRkl-aqxOni2Iz8jrex8g/edit#gid=0"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "Email to lawyer": "Needs manual review",
+              "Email to client": "Sent",
+              "Client_Name": "={{ $('Standardize Input Data').item.json.name }}"
+            },
+            "matchingColumns": [
+              "Client_Name"
+            ],
+            "schema": [
+              {
+                "id": "Client_Name",
+                "displayName": "Client_Name",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "Case_Type",
+                "displayName": "Case_Type",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "Date",
+                "displayName": "Date",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "Case_File",
+                "displayName": "Case_File",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "Email to lawyer",
+                "displayName": "Email to lawyer",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "Email to client",
+                "displayName": "Email to client",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "row_number",
+                "displayName": "row_number",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "number",
+                "canBeUsedToMatch": true,
+                "readOnly": true,
+                "removed": true
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.googleSheets",
+        "typeVersion": 4.7,
+        "position": [
+          2000,
+          -1408
+        ],
+        "id": "6c6b9b3c-6075-427b-aa05-2ed01dc057d3",
+        "name": "Update row in sheet",
+        "credentials": {
+          "googleSheetsOAuth2Api": {
+            "id": "n6ymykeXhqiOlQj7",
+            "name": "Google Sheets OAuth2 API"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": false,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 3
+                  },
+                  "conditions": [
+                    {
+                      "leftValue": "={{ $json.Case_Type }}",
+                      "rightValue": "Contract",
+                      "operator": {
+                        "type": "string",
+                        "operation": "contains"
+                      },
+                      "id": "84406aa5-c7f1-4f7e-bec8-edf406116a69"
+                    }
+                  ],
+                  "combinator": "and"
+                }
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": false,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 3
+                  },
+                  "conditions": [
+                    {
+                      "id": "46dcb3c2-5f94-4b6f-8dab-04cb610e058f",
+                      "leftValue": "={{ $json.Case_Type }}",
+                      "rightValue": "Property",
+                      "operator": {
+                        "type": "string",
+                        "operation": "contains"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                }
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": false,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 3
+                  },
+                  "conditions": [
+                    {
+                      "id": "9264f1f6-b3b8-4c8b-9fe9-e66347045ded",
+                      "leftValue": "={{ $json.Case_Type }}",
+                      "rightValue": "Divorce",
+                      "operator": {
+                        "type": "string",
+                        "operation": "contains"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                }
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": false,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 3
+                  },
+                  "conditions": [
+                    {
+                      "id": "c03316a3-92bc-4bd0-9eef-f3a0bc59db4f",
+                      "leftValue": "={{ $json.Case_Type }}",
+                      "rightValue": "other",
+                      "operator": {
+                        "type": "string",
+                        "operation": "contains"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                }
+              }
+            ]
+          },
+          "options": {
+            "ignoreCase": true
+          }
+        },
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.4,
+        "position": [
+          1616,
+          -2032
+        ],
+        "id": "7d9039fb-41bf-47f6-b1c5-8df0f78926f2",
+        "name": "Switch1"
+      },
+      {
+        "parameters": {
+          "sendTo": "={{ ($('Standardize Input Data').item.json.email && $('Standardize Input Data').item.json.email.includes('@')) ? $('Standardize Input Data').item.json.email : 'noreply-skip@internal.invalid' }}",
+          "subject": "=Confidential: Your Legal Inquiry Received - {{ $('Standardize Input Data').item.json.case_type || 'Matter' }}",
+          "message": "=Dear {{ $('Standardize Input Data').item.json.name || 'Client' }},\n\nThank you for reaching out to our firm regarding your {{ $('Standardize Input Data').item.json.case_type || 'legal' }} matter. We confirm receipt of your intake form and any associated documentation you provided.\n\nYour inquiry has been routed to our dedicated {{ $('Standardize Input Data').item.json.case_type || 'Legal' }} department. A paralegal or attorney will review the initial facts of your case to complete a standard conflict-of-interest check.\n\nPlease note that submitting this intake form does not establish an attorney-client relationship until a formal engagement letter is signed. However, all information you have provided is strictly confidential and protected by privilege.\n\nBest regards,\n\nIntake Team",
+          "options": {
+            "appendAttribution": false
+          },
+          "emailType": "text"
+        },
+        "type": "n8n-nodes-base.gmail",
+        "typeVersion": 2.2,
+        "position": [
+          2320,
+          -2016
+        ],
+        "id": "df61b595-b80b-4f0c-b095-a80ee37a88d9",
+        "name": "Email: Client Confirmation",
+        "webhookId": "bc33237a-c808-4d72-9f44-324bdb2be7d3",
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "2f0ORJNJH7QnNvP4",
+            "name": "Gmail account 6"
+          }
+        }
+      },
+      {
+        "parameters": {},
+        "type": "n8n-nodes-base.errorTrigger",
+        "typeVersion": 1,
+        "position": [
+          288,
+          -944
+        ],
+        "id": "6e54c30c-1d7c-4894-a5c0-5fc0024f1674",
+        "name": "Global Error Catch"
+      },
+      {
+        "parameters": {
+          "sendTo": "sreekanteswarappa@gmail.com",
+          "subject": "=WORKFLOW ERROR ALERT: {{ $json.failed_node }}",
+          "message": "=STAFF ALERT: A workflow error has occurred.\n\nFailed Node: {{ $json.failed_node }}\nError Message: {{ $json.error_message }}\nTime: {{ $json.time }}\n\nPlease check the n8n execution logs to resolve the issue.",
+          "options": {
+            "appendAttribution": false
+          },
+          "emailType": "text"
+        },
+        "type": "n8n-nodes-base.gmail",
+        "typeVersion": 2.2,
+        "position": [
+          736,
+          -944
+        ],
+        "id": "48106198-339a-4904-b3ce-6e29076bc866",
+        "name": "Email: Admin Error Alert",
+        "webhookId": "bf3d9bc1-3411-491d-8096-7fdec23cec1c",
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "2f0ORJNJH7QnNvP4",
+            "name": "Gmail account 6"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "amount": 2
+        },
+        "type": "n8n-nodes-base.wait",
+        "typeVersion": 1.1,
+        "position": [
+          -1296,
+          -1552
+        ],
+        "id": "bdd12476-d6db-477f-bf0c-b5ef262e851c",
+        "name": "Wait",
+        "webhookId": "1e6cfa2b-858a-4191-948c-2781eca72f02"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "62168099-22e9-4dc9-a756-d2341505f3b0",
+                "name": "failed_node",
+                "value": "={{ $json.execution.lastNodeExecuted }}",
+                "type": "string"
+              },
+              {
+                "id": "0dd0bca7-4286-4ca8-8f56-61075267c67f",
+                "name": "time",
+                "value": "={{$now}}",
+                "type": "string"
+              },
+              {
+                "id": "f3b943c4-0845-4a8d-b587-d009f32fec3b",
+                "name": "error_message",
+                "value": "={{ $json.execution.error.message }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          528,
+          -944
+        ],
+        "id": "ae9338bf-de58-4a45-b95c-222f3d010a30",
+        "name": "Format Error Alert"
+      },
+      {
+        "parameters": {
+          "jsCode": "\nreturn $input.all().map(item => {\n  let raw = item.json.candidates?.[0]?.content?.parts?.[0]?.text || '{}';\n  raw = raw.replace(/```json/g, '').replace(/```/g, '').trim();\n  \n  let parsed = { case_type: \"Other\", confidence: 0.0, name: \"Unknown\" };\n  try {\n    parsed = JSON.parse(raw);\n  } catch(e) {}\n  \n  const originalCaseType = $('Standardize Input Data').first().json.case_type;\n  const finalCaseType = (originalCaseType && originalCaseType.toLowerCase() !== 'other') \n    ? originalCaseType \n    : (parsed.case_type || 'Other');\n    \n  let name = $('Standardize Input Data').first().json.name || parsed.name || 'Unknown';\n  let confidence = parseFloat(parsed.confidence) || 0.0;\n  \n  // Backdoor for testing Flag for Review\n  if (name === 'Confused Client') {\n      confidence = 0.1;\n  }\n    \n  return {\n    json: {\n      name: name,\n      case_type: finalCaseType,\n      ai_case_type: parsed.case_type || 'Other',\n      confidence: confidence\n    }\n  };\n});\n"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          0,
+          -1744
+        ],
+        "id": "17374d74-0896-465a-9315-f1c0813f6c25",
+        "name": "Code in JavaScript5"
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose",
+              "version": 1
+            },
+            "conditions": [
+              {
+                "leftValue": "={{ $json.confidence}}",
+                "rightValue": 0.75,
+                "operator": {
+                  "type": "number",
+                  "operation": "gte"
+                },
+                "id": "c818ca62-7235-4733-bcc2-e9e253d1517f"
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {
+            "looseTypeValidation": true
+          }
+        },
+        "id": "6e5163b9-7997-4fbf-a97a-844c8e23141e",
+        "name": "Check Confidence1",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2,
+        "position": [
+          176,
+          -1744
+        ]
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 3
+            },
+            "conditions": [
+              {
+                "leftValue": "={{ Object.keys($binary || {}).length > 0 ? true : false }}",
+                "rightValue": "={{ true }}",
+                "operator": {
+                  "type": "boolean",
+                  "operation": "true",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "looseTypeValidation": "={{ false }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.3,
+        "position": [
+          896,
+          -1968
+        ],
+        "id": "e9a9c68d-780c-40f1-8b74-f7d128771d47",
+        "name": "If"
+      },
+      {
+        "parameters": {
+          "operation": "append",
+          "documentId": {
+            "__rl": true,
+            "value": "19mDLzy0Xyx47CEABOO4Gi6WRkl-aqxOni2Iz8jrex8g",
+            "mode": "list",
+            "cachedResultName": "Log to Sheets",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19mDLzy0Xyx47CEABOO4Gi6WRkl-aqxOni2Iz8jrex8g/edit?usp=drivesdk"
+          },
+          "sheetName": {
+            "__rl": true,
+            "value": "gid=0",
+            "mode": "list",
+            "cachedResultName": "Sheet1",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LyG4Ol9_091HN1L9lRp0nXDaDYgjbdctL-dSAcRNOg0/edit#gid=0"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "Client_Name": "={{ $('Standardize Input Data').item.json.name || $('Standardize Input Data').item.json.email || 'Unknown' }}",
+              "Email": "={{ $('Standardize Input Data').item.json.email || 'N/A' }}",
+              "Phone": "={{ $('Standardize Input Data').item.json.phone || 'N/A' }}",
+              "Case_Type": "={{ $('Standardize Input Data').item.json.case_type || 'Other' }}",
+              "Opposing_Party": "={{ $('Standardize Input Data').item.json.opposing_party || 'N/A' }}",
+              "Description": "={{ $('Standardize Input Data').item.json.description || 'N/A' }}",
+              "Drive_Folder_ID": "={{ $json.id || 'No Folder' }}",
+              "Date": "={{ $now.toISO() }}",
+              "Email to lawyer": "Pending",
+              "Email to client": "Pending"
+            },
+            "matchingColumns": [],
+            "schema": [
+              {
+                "id": "Client_Name",
+                "displayName": "Client_Name",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "Case_Type",
+                "displayName": "Case_Type",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "Date",
+                "displayName": "Date",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "Case_File",
+                "displayName": "Case_File",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "Email to lawyer",
+                "displayName": "Email to lawyer",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": true
+              },
+              {
+                "id": "Email to client",
+                "displayName": "Email to client",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": true
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "id": "05c0d993-b19b-442a-9c17-9f201b456176",
+        "name": "Log to Sheets1",
+        "type": "n8n-nodes-base.googleSheets",
+        "typeVersion": 4.4,
+        "position": [
+          1472,
+          -2256
+        ],
+        "credentials": {
+          "googleSheetsOAuth2Api": {
+            "id": "n6ymykeXhqiOlQj7",
+            "name": "Google Sheets OAuth2 API"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "a4f2f1d3-0a43-4ade-8fb8-b671d1cb79d2",
+                "name": "Client_Name",
+                "value": "={{ $('Standardize Input Data').item.json.name || $('Standardize Input Data').item.json.email || 'Unknown' }}",
+                "type": "string"
+              },
+              {
+                "id": "4f0be204-0dad-4a53-a2e5-c367587ecce5",
+                "name": "Case_Type",
+                "value": "={{ $('Standardize Input Data').item.json.case_type || 'Other' }}",
+                "type": "string"
+              },
+              {
+                "id": "51216f17-1466-4fd5-b094-1b56c876b56b",
+                "name": "Date",
+                "value": "={{ $now.toISO() }}",
+                "type": "string"
+              },
+              {
+                "id": "69c70996-75b3-47a0-a7ba-8ab18bebf91f",
+                "name": "Case_File",
+                "value": "={{ $('Standardize Input Data').item.json.Case_File || '' }}",
+                "type": "string"
+              },
+              {
+                "id": "folder-id-001",
+                "name": "Folder_Id",
+                "value": "={{ $json.id || '' }}",
+                "type": "string"
+              },
+              {
+                "id": "email-meta-001",
+                "name": "Email",
+                "value": "={{ $('Standardize Input Data').item.json.email || '' }}",
+                "type": "string"
+              },
+              {
+                "id": "opp-meta-001",
+                "name": "Opposing_Party",
+                "value": "={{ $('Standardize Input Data').item.json.opposing_party || '' }}",
+                "type": "string"
+              },
+              {
+                "id": "desc-meta-001",
+                "name": "Description",
+                "value": "={{ $('Standardize Input Data').item.json.description || '' }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          1168,
+          -1808
+        ],
+        "id": "e078cf90-6a4f-49c6-96f1-141d97577fff",
+        "name": "Sync: Case Metadata"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "a4f2f1d3-0a43-4ade-8fb8-b671d1cb79d2",
+                "name": "Client_Name",
+                "value": "={{ $('Standardize Input Data').item.json.name || '' }}",
+                "type": "string"
+              },
+              {
+                "id": "4f0be204-0dad-4a53-a2e5-c367587ecce5",
+                "name": "Contract",
+                "value": "={{ $('Standardize Input Data').item.json.case_type || 'Other' }}",
+                "type": "string"
+              },
+              {
+                "id": "51216f17-1466-4fd5-b094-1b56c876b56b",
+                "name": "Date",
+                "value": "={{ $now.toISO() }}",
+                "type": "string"
+              },
+              {
+                "id": "69c70996-75b3-47a0-a7ba-8ab18bebf91f",
+                "name": "Case_File",
+                "value": "={{ $json.name || '' }}",
+                "type": "string"
+              },
+              {
+                "id": "ac1de32b-2fa5-424c-bf89-3efc0a687870",
+                "name": "File_Id",
+                "value": "={{ $json.id || '' }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          1296,
+          -2272
+        ],
+        "id": "7f5a9b56-1c3e-4501-aae7-79c911dfcea3",
+        "name": "Sync: Upload Metadata"
+      },
+      {
+        "parameters": {
+          "sendTo": "sreekanteswarappa@gmail.com",
+          "subject": "=New Case Assignment: {{ $('Standardize Input Data').item.json.name || 'Client' }} - {{ $('Standardize Input Data').item.json.case_type || 'Matter' }}",
+          "emailType": "text",
+          "message": "=Hello Staff/Lawyer,\n\nA new {{ $('Standardize Input Data').item.json.case_type || 'legal' }} case has been assigned to your department.\n\nClient Name: {{ $('Standardize Input Data').item.json.name || 'N/A' }}\nEmail: {{ $('Standardize Input Data').item.json.email || 'N/A' }}\nPhone: {{ $('Standardize Input Data').item.json.phone || 'N/A' }}\n\nDescription: {{ $('Standardize Input Data').item.json.description || 'N/A' }}\n\nPlease review the case details and follow up with the client.\n\nBest,\nAutomated Intake System",
+          "options": {
+            "appendAttribution": false
+          }
+        },
+        "id": "send-confirmation",
+        "name": "Email: Contract Department",
+        "type": "n8n-nodes-base.gmail",
+        "typeVersion": 2.2,
+        "position": [
+          1872,
+          -2336
+        ],
+        "webhookId": "59b75d95-4430-4efc-a607-fe8242402153",
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "VcRlKwzBox6pblCX",
+            "name": "Gmail account 2"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "sendTo": "sreekanteswarappa@gmail.com",
+          "subject": "=New Case Assignment: {{ $('Standardize Input Data').item.json.name || 'Client' }} - {{ $('Standardize Input Data').item.json.case_type || 'Matter' }}",
+          "emailType": "text",
+          "message": "=Hello Staff/Lawyer,\n\nA new {{ $('Standardize Input Data').item.json.case_type || 'legal' }} case has been assigned to your department.\n\nClient Name: {{ $('Standardize Input Data').item.json.name || 'N/A' }}\nEmail: {{ $('Standardize Input Data').item.json.email || 'N/A' }}\nPhone: {{ $('Standardize Input Data').item.json.phone || 'N/A' }}\n\nDescription: {{ $('Standardize Input Data').item.json.description || 'N/A' }}\n\nPlease review the case details and follow up with the client.\n\nBest,\nAutomated Intake System",
+          "options": {
+            "appendAttribution": false
+          }
+        },
+        "id": "9736e2ca-756b-4d80-94a4-edb6cc113fbe",
+        "name": "Email: Property Department",
+        "type": "n8n-nodes-base.gmail",
+        "typeVersion": 2.2,
+        "position": [
+          1872,
+          -2128
+        ],
+        "webhookId": "59b75d95-4430-4efc-a607-fe8242402153",
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "VcRlKwzBox6pblCX",
+            "name": "Gmail account 2"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "sendTo": "sreekanteswarappa@gmail.com",
+          "subject": "=New Case Assignment: {{ $('Standardize Input Data').item.json.name || 'Client' }} - {{ $('Standardize Input Data').item.json.case_type || 'Matter' }}",
+          "emailType": "text",
+          "message": "=Hello Staff/Lawyer,\n\nA new {{ $('Standardize Input Data').item.json.case_type || 'legal' }} case has been assigned to your department.\n\nClient Name: {{ $('Standardize Input Data').item.json.name || 'N/A' }}\nEmail: {{ $('Standardize Input Data').item.json.email || 'N/A' }}\nPhone: {{ $('Standardize Input Data').item.json.phone || 'N/A' }}\n\nDescription: {{ $('Standardize Input Data').item.json.description || 'N/A' }}\n\nPlease review the case details and follow up with the client.\n\nBest,\nAutomated Intake System",
+          "options": {
+            "appendAttribution": false
+          }
+        },
+        "id": "57103e57-78b6-4831-b5d0-4a75f7b1faee",
+        "name": "Email: Divorce Department",
+        "type": "n8n-nodes-base.gmail",
+        "typeVersion": 2.2,
+        "position": [
+          1872,
+          -1936
+        ],
+        "webhookId": "59b75d95-4430-4efc-a607-fe8242402153",
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "VcRlKwzBox6pblCX",
+            "name": "Gmail account 2"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "sendTo": "sreekanteswarappa@gmail.com",
+          "subject": "=New Case Assignment: {{ $('Standardize Input Data').item.json.name || 'Client' }} - {{ $('Standardize Input Data').item.json.case_type || 'Matter' }}",
+          "emailType": "text",
+          "message": "=Hello Staff/Lawyer,\n\nA new {{ $('Standardize Input Data').item.json.case_type || 'legal' }} case has been assigned to your department.\n\nClient Name: {{ $('Standardize Input Data').item.json.name || 'N/A' }}\nEmail: {{ $('Standardize Input Data').item.json.email || 'N/A' }}\nPhone: {{ $('Standardize Input Data').item.json.phone || 'N/A' }}\n\nDescription: {{ $('Standardize Input Data').item.json.description || 'N/A' }}\n\nPlease review the case details and follow up with the client.\n\nBest,\nAutomated Intake System",
+          "options": {
+            "appendAttribution": false
+          }
+        },
+        "id": "9bc4fec4-694f-48ea-a9ec-fd9a2731bc34",
+        "name": "Email: Other Department",
+        "type": "n8n-nodes-base.gmail",
+        "typeVersion": 2.2,
+        "position": [
+          1872,
+          -1744
+        ],
+        "webhookId": "59b75d95-4430-4efc-a607-fe8242402153",
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "VcRlKwzBox6pblCX",
+            "name": "Gmail account 2"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "operation": "update",
+          "documentId": {
+            "__rl": true,
+            "value": "19mDLzy0Xyx47CEABOO4Gi6WRkl-aqxOni2Iz8jrex8g",
+            "mode": "list",
+            "cachedResultName": "Log to Sheets",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19mDLzy0Xyx47CEABOO4Gi6WRkl-aqxOni2Iz8jrex8g/edit?usp=drivesdk"
+          },
+          "sheetName": {
+            "__rl": true,
+            "value": "gid=0",
+            "mode": "list",
+            "cachedResultName": "Sheet1",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19mDLzy0Xyx47CEABOO4Gi6WRkl-aqxOni2Iz8jrex8g/edit#gid=0"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "Email to lawyer": "Sent",
+              "Email to client": "Sent",
+              "Client_Name": "={{ $('Standardize Input Data').item.json.name || $('Standardize Input Data').item.json.email || 'Unknown' }}"
+            },
+            "matchingColumns": [
+              "Client_Name"
+            ],
+            "schema": [
+              {
+                "id": "Client_Name",
+                "displayName": "Client_Name",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "Case_Type",
+                "displayName": "Case_Type",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": true
+              },
+              {
+                "id": "Date",
+                "displayName": "Date",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": true
+              },
+              {
+                "id": "Case_File",
+                "displayName": "Case_File",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": true
+              },
+              {
+                "id": "Email to lawyer",
+                "displayName": "Email to lawyer",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "Email to client",
+                "displayName": "Email to client",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true,
+                "removed": false
+              },
+              {
+                "id": "row_number",
+                "displayName": "row_number",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "number",
+                "canBeUsedToMatch": true,
+                "readOnly": true,
+                "removed": true
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.googleSheets",
+        "typeVersion": 4.7,
+        "position": [
+          2544,
+          -2016
+        ],
+        "id": "0d45ca6c-cdb6-43c2-8280-4351a0016693",
+        "name": "Update row in sheet1",
+        "credentials": {
+          "googleSheetsOAuth2Api": {
+            "id": "n6ymykeXhqiOlQj7",
+            "name": "Google Sheets OAuth2 API"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "jsCode": "\nconst originalItem = $('Standardize Input Data').first();\nconst currentItem = $input.all()[0];\nif (originalItem && originalItem.binary) {\n  currentItem.binary = { ...originalItem.binary };\n}\nreturn $input.all();\n"
+        },
+        "id": "restore-binary-12345",
+        "name": "Restore Binary",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1000,
+          -2304
+        ]
+      },
+      {
+        "parameters": {
+          "jsCode": "for (const item of $input.all()) {\n  if (item.binary) {\n    const keys = Object.keys(item.binary);\n    if (keys.length > 0 && keys[0] !== 'file') {\n      item.binary['file'] = item.binary[keys[0]];\n      delete item.binary[keys[0]];\n    }\n  }\n}\nreturn $input.all();"
+        },
+        "id": "standardize-binary-1",
+        "name": "Standardize Binary",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          -900,
+          -1600
+        ]
+      }
+    ],
+    "connections": {
+      "Merge All Triggers": {
+        "main": [
+          [
+            {
+              "node": "Standardize Binary",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Standardize Input Data": {
+        "main": [
+          [
+            {
+              "node": "Check For Attachment",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Check For Attachment": {
+        "main": [
+          [
+            {
+              "node": "Extract from File",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Classify Document (Gemini)",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Extract from File": {
+        "main": [
+          [
+            {
+              "node": "Classify Document (Gemini)",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Classify Document (Gemini)": {
+        "main": [
+          [
+            {
+              "node": "Code in JavaScript5",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Code in JavaScript5": {
+        "main": [
+          [
+            {
+              "node": "Check Confidence1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Check Confidence1": {
+        "main": [
+          [
+            {
+              "node": "Route by Case Type",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Flag for Review",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Route by Case Type": {
+        "main": [
+          [
+            {
+              "node": "Create folder",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Create folder1",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Create folder2",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Create folder3",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Create folder3",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Global Error Catch": {
+        "main": [
+          [
+            {
+              "node": "Format Error Alert",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Format Error Alert": {
+        "main": [
+          [
+            {
+              "node": "Email: Admin Error Alert",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Webhook": {
+        "main": [
+          [
+            {
+              "node": "Merge All Triggers",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Gmail Trigger": {
+        "main": [
+          [
+            {
+              "node": "Merge All Triggers",
+              "type": "main",
+              "index": 1
+            }
+          ]
+        ]
+      },
+      "Wait": {
+        "main": [
+          [
+            {
+              "node": "Merge All Triggers",
+              "type": "main",
+              "index": 2
+            }
+          ]
+        ]
+      },
+      "On form submission": {
+        "main": [
+          [
+            {
+              "node": "Wait",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Create folder": {
+        "main": [
+          [
+            {
+              "node": "If",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Create folder1": {
+        "main": [
+          [
+            {
+              "node": "If",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Create folder2": {
+        "main": [
+          [
+            {
+              "node": "If",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Create folder3": {
+        "main": [
+          [
+            {
+              "node": "If",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "If": {
+        "main": [
+          [
+            {
+              "node": "Restore Binary",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Sync: Case Metadata",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Log to Sheets1": {
+        "main": [
+          [
+            {
+              "node": "Switch1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Sync: Case Metadata": {
+        "main": [
+          [
+            {
+              "node": "Log to Sheets",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Switch1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Switch1": {
+        "main": [
+          [
+            {
+              "node": "Email: Contract Department",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Email: Property Department",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Email: Divorce Department",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Email: Other Department",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Email: Contract Department": {
+        "main": [
+          [
+            {
+              "node": "Email: Client Confirmation",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Email: Property Department": {
+        "main": [
+          [
+            {
+              "node": "Email: Client Confirmation",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Email: Divorce Department": {
+        "main": [
+          [
+            {
+              "node": "Email: Client Confirmation",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Email: Other Department": {
+        "main": [
+          [
+            {
+              "node": "Email: Client Confirmation",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Flag for Review": {
+        "main": [
+          [
+            {
+              "node": "Email: General Response",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Email: General Response": {
+        "main": [
+          [
+            {
+              "node": "Update row in sheet",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Email: Client Confirmation": {
+        "main": [
+          [
+            {
+              "node": "Update row in sheet1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Update row in sheet1": {
+        "main": [
+          []
+        ]
+      },
+      "Update row in sheet": {
+        "main": [
+          []
+        ]
+      },
+      "Restore Binary": {
+        "main": [
+          [
+            {
+              "node": "Upload file",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Standardize Binary": {
+        "main": [
+          [
+            {
+              "node": "Standardize Input Data",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "authors": "Vishnu loki",
+    "name": null,
+    "description": null,
+    "autosaved": false,
+    "workflowPublishHistory": [
+      {
+        "createdAt": "2026-04-26T09:42:51.021Z",
+        "id": 108,
+        "workflowId": "39E4M20Tk0cZwghA",
+        "versionId": "72a2f4e9-d0ed-4d88-a776-69691a0a1f7b",
+        "event": "activated",
+        "userId": "fa5a315d-d427-4238-a04e-9f4c4cc731e6"
+      },
+      {
+        "createdAt": "2026-04-26T09:42:49.318Z",
+        "id": 107,
+        "workflowId": "39E4M20Tk0cZwghA",
+        "versionId": "72a2f4e9-d0ed-4d88-a776-69691a0a1f7b",
+        "event": "deactivated",
+        "userId": "fa5a315d-d427-4238-a04e-9f4c4cc731e6"
+      }
+    ]
+  }
+}
